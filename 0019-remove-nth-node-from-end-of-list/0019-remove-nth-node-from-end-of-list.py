@@ -10,21 +10,18 @@ class Solution(object):
         :type n: int
         :rtype: Optional[ListNode]
         """
+
         dummy = ListNode(0)
         dummy.next = head
+
         slow = dummy
         fast = dummy
-
-        for i in range(n):
+        for i in range(n+1):
             fast = fast.next
         
-        while fast.next is not None:
+        while fast:
             slow = slow.next
             fast = fast.next
-        
         slow.next = slow.next.next
 
         return dummy.next
-
-
-        
