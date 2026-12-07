@@ -12,26 +12,23 @@ class Solution(object):
         slow = head
         fast = head
 
-        # TO get to the middle of the linkedList
-
         while fast and fast.next:
             slow = slow.next
             fast = fast.next.next
-
+        
         prev = None
 
         while slow:
-            next = slow.next
+            nxt = slow.next
             slow.next = prev
             prev = slow
-            slow = next
-
+            slow = nxt
         
         while prev:
             if head.val != prev.val:
                 return False
-
             head = head.next
             prev = prev.next
         return True
+
         
