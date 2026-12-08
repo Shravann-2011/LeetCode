@@ -7,33 +7,25 @@ class Solution(object):
     def pairSum(self, head):
         """
         :type head: Optional[ListNode]
-        :rtype: int
+        :rtype: ints
         """
         slow = head
         fast = head
-
-        # To get to the middle of the linkedlist list
-
         while fast and fast.next:
             slow = slow.next
             fast = fast.next.next
         
         prev = None
-        
         while slow:
-            next = slow.next
+            nxt = slow.next
             slow.next = prev
-
             prev = slow
-            slow = next
-        
+            slow = nxt
         ans = 0
-
         while prev:
-            ans = max(ans,head.val+prev.val)
+            ans = max(ans,head.val + prev.val)
             head = head.next
             prev = prev.next
         
-        return ans
-        
 
+        return ans
